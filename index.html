@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4Anime</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f9f9f9;
+  color: #111;
+  transition: background 0.7s ease, color 0.7s ease;
+}
+
+/* Gradient background animation class */
+.gradient-bg {
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 15px 0;
+}
+
+header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3em;
+  background: linear-gradient(90deg, #ff00cc, #3333ff, #00ffff, #ff6600);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientText 6s ease infinite;
+  margin: 0;
+}
+
+header h2 {
+  font-size: 1.5em;
+  margin: 5px 0 20px;
+  font-weight: 500;
+  color: #333;
+}
+
+@keyframes gradientText {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+/* Genre Buttons */
+#genre-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.genre-btn {
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+  background: #e0e0e0;
+  color: #111;
+}
+
+.genre-btn.active {
+  transform: scale(1.05);
+}
+
+/* Anime grid */
+#anime-container {
+  max-width: 1200px;
+  margin: 0 auto 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 0 10px;
+}
+
+.anime-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transform: translateY(50px);
+  opacity: 0;
+  transition: transform 0.5s, opacity 0.5s, box-shadow 0.3s, border 0.5s;
+  cursor: pointer;
+  position: relative;
+}
+
+.anime-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-bottom: 1px solid #ddd;
+}
+
+.anime-meta {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  background: rgba(0,0,0,0.7);
+  padding: 5px 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.show-card { opacity:1; transform:translateY(0); }
+
+#loadMore {
+  display: block;
+  width: 220px;
+  margin: 20px auto 40px;
+  padding: 12px;
+  background: #3333ff;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+#loadMore:hover { background:#ff00cc; transform:scale(1.05); }
+
+/* Popup */
+#popup {
+  position: fixed; top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.85);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; visibility:hidden; transition:0.3s; z-index:1000;
+}
+#popup.show { opacity:1; visibility:visible; }
+#popup .popup-content {
+  background:#fff; padding:20px; border-radius:15px;
+  max-width:500px; color:#111; text-align:center;
+  transform: scale(0.5); transition: transform 0.3s;
+}
+#popup.show .popup-content { transform: scale(1); }
+#popup .popup-content h2 { margin-top:0; color:#3333ff; }
+#popup .popup-content p { font-size:14px; line-height:1.5; color:#555; }
+#popup .close-btn { margin-top:10px; padding:8px 15px; background:#3333ff; border:none; border-radius:8px; color:#fff; cursor:pointer; }
+#popup .close-btn:hover { background:#ff00cc; }
+
+/* Comments Section */
+#comment-section { max-width:600px; margin:20px auto 60px; background:#fff; padding:20px; border-radius:15px; color:#111; box-shadow:0 5px 20px rgba(0,0,0,0.1);}
+#comment-section h3,#comment-section h4{text-align:center; margin:0 0 15px; color:#3333ff;}
+.comments-container{display:flex; flex-direction:column; gap:12px; max-height:400px; overflow-y:auto; padding-right:5px;}
+.comment-card{display:flex; gap:12px; padding:10px; background:#f0f0f0; border-radius:12px; align-items:flex-start;}
+.comment-avatar{width:40px; height:40px; border-radius:50%; background:#3333ff; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:bold; font-size:16px; flex-shrink:0;}
+.comment-content .comment-username{font-weight:600;}
+.comment-content .comment-text{margin-top:4px; font-size:14px;}
+.comment-form input, .comment-form textarea{width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;}
+.comment-form button{margin-top:5px; padding:10px 18px; background:#3333ff; border:none; color:#fff; border-radius:8px; cursor:pointer;}
+.comment-form button:hover{background:#ff00cc;}
+
+/* Contact */
+#contact{max-width:500px; margin:20px auto 40px; padding:15px; background:#fff; border-radius:15px; text-align:center; box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+#contact a{color:#3333ff;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>4Anime</h1>
+  <h2>Most Viewed Anime</h2>
+</header>
+
+<div id="genre-filter"></div>
+<div id="anime-container"></div>
+<button id="loadMore">Load More</button>
+
+<!-- Popup -->
+<div id="popup">
+  <div class="popup-content">
+    <h2 id="popup-title">Anime Title</h2>
+    <p id="popup-description">Anime description goes here...</p>
+    <button class="close-btn">Close</button>
+  </div>
+</div>
+
+<!-- Comments -->
+<div id="comment-section">
+  <h3>Community Reviews</h3>
+  <div id="comments-list" class="comments-container"></div>
+  <h4>Leave Your Review</h4>
+  <div class="comment-form">
+    <input type="text" id="name" placeholder="Your Name">
+    <textarea id="comment" rows="3" placeholder="Your Comment"></textarea>
+    <button id="submitComment">Submit</button>
+  </div>
+</div>
+
+<!-- Contact -->
+<div id="contact">
+  <h3>Contact / Info</h3>
+  <p>Email: <a href="mailto:thapakshitiz16@gmail.com">thapakshitiz16@gmail.com</a></p>
+</div>
+
+<script>
+const container = document.getElementById('anime-container');
+const loadMoreBtn = document.getElementById('loadMore');
+const popup = document.getElementById('popup');
+const popupTitle = document.getElementById('popup-title');
+const popupDescription = document.getElementById('popup-description');
+const closeBtn = document.querySelector('.close-btn');
+const genreFilterDiv = document.getElementById('genre-filter');
+
+let currentPage=1;
+const perPage=25;
+let animeData=[];
+let genresSet=new Set();
+let selectedGenre='All';
+
+// Gradient background colors per genre
+const genreGradients = {
+  Action: 'linear-gradient(135deg, #ff416c, #ff4b2b)',
+  Adventure: 'linear-gradient(135deg, #00c6ff, #0072ff)',
+  Comedy: 'linear-gradient(135deg, #fddb92, #d1fdff)',
+  Drama: 'linear-gradient(135deg, #7f00ff, #e100ff)',
+  Fantasy: 'linear-gradient(135deg, #00c3ff, #ffff1c)',
+  Romance: 'linear-gradient(135deg, #ffafbd, #ffc3a0)',
+  Horror: 'linear-gradient(135deg, #000000, #434343)',
+  'Sci-Fi': 'linear-gradient(135deg, #00f260, #0575e6)',
+  Sports: 'linear-gradient(135deg, #ff9966, #ff5e62)',
+  Mystery: 'linear-gradient(135deg, #4e54c8, #8f94fb)'
+};
+
+// Fetch top anime
+async function fetchTopAnime(page){
+  const res = await fetch(`https://api.jikan.moe/v4/top/anime?page=${page}&limit=${perPage}`);
+  const data = await res.json();
+  return data.data;
+}
+
+// Render genres
+function renderGenres(){
+  genreFilterDiv.innerHTML='';
+  const genres=['All', ...Array.from(genresSet).sort()];
+  genres.forEach(g=>{
+    const btn=document.createElement('div');
+    btn.classList.add('genre-btn');
+    if(g===selectedGenre) btn.classList.add('active');
+    btn.textContent=g;
+    btn.addEventListener('click', ()=>{
+      selectedGenre=g;
+      document.querySelectorAll('.genre-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderAnime(animeData);
+      changeTheme(g);
+    });
+    genreFilterDiv.appendChild(btn);
+  });
+}
+
+// Change theme
+function changeTheme(genre){
+  document.body.classList.remove('gradient-bg');
+  if(genre==='All'){
+    document.body.style.background='#f9f9f9';
+  }else{
+    const grad = genreGradients[genre] ?? 'linear-gradient(135deg, #3333ff, #ff00cc)';
+    document.body.style.background=grad;
+    document.body.classList.add('gradient-bg');
+  }
+}
+
+// Render anime
+function renderAnime(data){
+  container.innerHTML='';
+  let filtered = selectedGenre==='All'?data:data.filter(a=>a.genres.some(g=>g.name===selectedGenre));
+  filtered.forEach((a,i)=>{
+    const card=document.createElement('div');
+    card.classList.add('anime-card');
+    let desc=a.synopsis? a.synopsis.split(' ').slice(0,60).join(' ')+'...':'No description available.';
+    let ep=a.episodes??'?';
+    let year=a.aired?.prop?.from?.year??'?';
+    card.innerHTML=`
+      <img src="${a.images.jpg.image_url}" alt="${a.title}">
+      <div class="anime-meta">
+        <span>Ep: ${ep}</span>
+        <span>⭐ ${a.score??'N/A'}</span>
+        <span>📅 ${year}</span>
+      </div>`;
+    setTimeout(()=>card.classList.add('show-card'),i*50);
+    card.addEventListener('click', ()=>{
+      popupTitle.textContent=a.title;
+      popupDescription.textContent=desc;
+      popup.classList.add('show');
+    });
+    container.appendChild(card);
+  });
+}
+
+// Load anime
+async function loadAnime(){
+  loadMoreBtn.disabled=true;
+  const anime = await fetchTopAnime(currentPage);
+  animeData=[...animeData,...anime];
+  anime.forEach(a=>a.genres.forEach(g=>genresSet.add(g.name)));
+  renderGenres();
+  renderAnime(animeData);
+  currentPage++;
+  loadMoreBtn.disabled=false;
+}
+loadAnime();
+loadMoreBtn.addEventListener('click',()=>loadAnime());
+
+// Popup close
+closeBtn.addEventListener('click',()=>popup.classList.remove('show'));
+popup.addEventListener('click', e=>{if(e.target===popup) popup.classList.remove('show');});
+
+// Comments
+const nameInput=document.getElementById('name');
+const commentInput=document.getElementById('comment');
+const submitComment=document.getElementById('submitComment');
+const commentsList=document.getElementById('comments-list');
+function renderComment(name,text){
+  const div=document.createElement('div'); div.classList.add('comment-card');
+  const avatar=document.createElement('div'); avatar.classList.add('comment-avatar'); avatar.textContent=name[0].toUpperCase();
+  const content=document.createElement('div'); content.classList.add('comment-content');
+  content.innerHTML=`<div class="comment-header"><span class="comment-username">${name}</span></div><div class="comment-text">${text}</div>`;
+  div.appendChild(avatar); div.appendChild(content); commentsList.prepend(div);
+}
+submitComment.addEventListener('click',()=>{
+  const name=nameInput.value.trim(); const text=commentInput.value.trim();
+  if(name && text){renderComment(name,text); nameInput.value=''; commentInput.value='';}
+});
+
+// Fake comments
+const fakeComments=[
+  {name:"AnimeFan01", text:"This site is sleek and super easy to browse."},
+  {name:"OtakuGirl", text:"I love the auto gradient background per genre."},
+  {name:"MangaKing", text:"4Anime looks modern and fun!"}
+];
+fakeComments.forEach(c=>renderComment(c.name,c.text));
+</script>
+
+</body>
+</html>
